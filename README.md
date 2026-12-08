@@ -39,7 +39,7 @@ cd College-Tracker
 npm start
 ```
 
-It opens at http://localhost:5173. You can also double-click `start.sh` (Mac/Linux) or `start.bat` (Windows).
+It opens at http://localhost:4747. You can also double-click `start.sh` (Mac/Linux) or `start.bat` (Windows).
 
 ### Keyboard shortcuts
 `n` new assignment · `e` new exam · `1`–`4` switch tabs · `5` tools

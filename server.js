@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const { exec } = require("child_process");
 
-const PORT = Number(process.env.PORT) || 5173;
+const PORT = Number(process.env.PORT) || 4747; // not 5173, so it never collides with Vite dev servers
 const HOST = "127.0.0.1"; // only reachable from your own computer
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "docs"); // also served by GitHub Pages
