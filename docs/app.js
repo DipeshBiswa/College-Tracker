@@ -2053,8 +2053,16 @@ function installHint() {
 }
 $("#installBtn").addEventListener("click", installApp);
 
+// The offline helper is only for the installed app. When running from `npm start` on this computer
+// it isn't needed, so don't install it there, and remove any older one that may be lingering.
+const isLocalServer = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  if (isLocalServer) {
+    navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister())).catch(() => {});
+    if (window.caches) caches.keys().then((keys) => keys.filter((k) => k.startsWith("college-tracker")).forEach((k) => caches.delete(k))).catch(() => {});
+  } else {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
 }
 
 /* ================= Main ================= */
